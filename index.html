@@ -919,8 +919,14 @@ function whenSeen(el, ms, fn, thr){ let t = null; new IntersectionObserver(es =>
 // the guest's card seals itself if nobody presses the button
 whenSeen($('#gcard'), 2200, () => { if (!sealed) $('#sealBtn').click(); }, .6);
 // the date card turns over once by itself, then back
-let autoFlipped = false;
-whenSeen(scrC, 4200, () => { if (autoFlipped || scrC.classList.contains('seen')) return; autoFlipped = true; flipCard(); setTimeout(() => { if (scrC.classList.contains('flip')) flipCard(); }, 3600); }, .7);
+// while the guest scrolls: the date card turns over as it rises past the middle of the screen,
+// the name card gets its seal, and the camera moves on to the next photo
+let lastY = scrollY, camAcc = 0, cardZone = null, autoRaf = 0;
+function scrollAuto(){ autoRaf = 0; const H = innerHeight, y = scrollY, dy = Math.abs(y - lastY); lastY = y; if (!document.body.classList.contains('opened')) return;
+  const r = scrC.getBoundingClientRect(); if (r.bottom > 0 && r.top < H){ const z = (r.top + r.height / 2) < H * .45 ? 'up' : 'down'; if (cardZone && z !== cardZone && scrC.classList.contains('flip') !== (z === 'up')) flipCard(); cardZone = z; }
+  if (!sealed){ const g = $('#gcard').getBoundingClientRect(); if (g.top < H * .6 && g.bottom > H * .1) $('#sealBtn').click(); }
+  const c = $('#cam').getBoundingClientRect(); if (c.bottom > 0 && c.top < H){ camAcc += dy; if (camAcc > 150){ camAcc = 0; camAuto = true; $('#cam').click(); camAuto = false; } } else camAcc = 0; }
+addEventListener('scroll', () => { if (!autoRaf) autoRaf = requestAnimationFrame(scrollAuto); }, {passive:true});
 // the camera flips through the photos by itself while it is on screen
 let camSeen = false; new IntersectionObserver(es => es.forEach(e => camSeen = e.isIntersecting), {threshold:.5}).observe($('#cam'));
 setInterval(() => { if (camSeen && document.body.classList.contains('opened') && Date.now() - camTapAt > 6000){ camAuto = true; $('#cam').click(); camAuto = false; } }, 3000);

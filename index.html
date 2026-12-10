@@ -642,7 +642,7 @@ function scallops(){
 scallops(); addEventListener('resize', () => { $$('#env .ls').forEach(e => e.remove()); scallops(); });
 function openEnv(){
   const env = $('#env'); if (env.classList.contains('open')) return; env.classList.add('open');
-  askMotion(); keepAudio(); sOpen();
+  keepAudio(); sOpen();
   setTimeout(() => petals(innerWidth < 600 ? 22 : 30, 1300), 600);
   setTimeout(() => { env.classList.add('gone'); document.body.classList.remove('locked'); document.body.classList.add('opened'); $$('#hero .rise').forEach(e => e.classList.add('in')); }, 1300);
   setTimeout(() => { env.style.display = 'none'; }, 2200);
@@ -666,12 +666,6 @@ function dropPetal(i, slow){ const p = document.createElement('img'), H = innerH
     {transform: 'translate(' + (-sw * .7) + 'px,' + H * .65 + 'px) rotate(' + r * .65 + 'deg)', opacity: .9, offset: .65},
     {transform: 'translate(' + (sw * .4) + 'px,' + (H + 80) + 'px) rotate(' + r + 'deg)', opacity: .35}
   ], {duration: d, easing: 'linear', fill: 'forwards'}).onfinish = () => p.remove(); }
-let lastShake = 0;
-function onMotion(e){ const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return; const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
-  if (m > 24 && Date.now() - lastShake > 1500){ lastShake = Date.now(); petals(22); if (navigator.vibrate) navigator.vibrate(60); } }
-function askMotion(){ try { if (typeof DeviceMotionEvent === 'undefined') return;
-  if (DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission().then(s => { if (s === 'granted') addEventListener('devicemotion', onMotion); }).catch(() => {});
-  else addEventListener('devicemotion', onMotion); } catch(e){} }
 
 /* ---------- the date card (tap to flip) ---------- */
 let scratched = true; function drawFoil(){}

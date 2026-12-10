@@ -419,7 +419,7 @@ body.opened #arch{transform:none;opacity:1}
 #camTap{position:absolute;z-index:4;right:9%;top:6%;font-size:30px;animation:tapme 1.4s ease-in-out infinite;pointer-events:none}
 @keyframes tapme{50%{transform:translateY(8px) scale(.9)}}
 #cam.used #camTap{display:none}
-#scap{position:relative;width:min(320px,84vw);margin:40px auto 0;padding-top:46px;min-height:110px;display:flex;align-items:center;justify-content:center;flex:none;max-width:none;transition:opacity .25s}
+#scap{position:relative;width:min(320px,84vw);margin:40px auto 0;padding-top:46px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;max-width:none;transition:opacity .25s}
 #scap.fade{opacity:0}
 #scap p{font-size:19px;color:#7c0d31}
 #camN{margin-top:14px;color:var(--mute);font-size:15px}
@@ -512,11 +512,11 @@ const WED = new Date('2027-01-04T19:00:00+02:00');
 const MAPS = 'https://maps.app.goo.gl/ucGokBC73pQTBMUj8';
 const ALBUM = ['img/main_full.jpg', 'img/first.jpg', 'img/museum.jpg', 'img/lake.jpg', 'img/f5.jpg', 'img/selfie.jpg', 'img/cover.jpg', 'img/f1.jpg', 'img/f2.jpg', 'img/f3.jpg', 'img/s3.jpg'];
 const VENUE_PICS = ['img/venue-d1.jpg', 'img/venue-n2.jpg', 'img/venue-d2.jpg', 'img/venue-i2.jpg', 'img/venue-i3.jpg', 'img/venue-n1.jpg', 'img/venue-d3.jpg', 'img/venue-i1.jpg'];
-const STORY = [   // our story — photos only; the last card (no photo) closes the story
-  {img:'img/first.jpg', ar:{d:'', t:'', x:''}, en:{d:'', t:'', x:''}},
-  {img:'img/museum.jpg', ar:{d:'', t:'', x:''}, en:{d:'', t:'', x:''}},
-  {img:'img/cover.jpg', ar:{d:'', t:'', x:''}, en:{d:'', t:'', x:''}},
-  {img:'', ar:{d:'', t:'', x:'ومستنيينكم تكمّلوا الحكاية معانا ♡'}, en:{d:'', t:'', x:'And we can’t wait to write the next page with you ♡'}}
+const STORY = [   // our story — titles only; the last card (no photo) closes the story
+  {img:'img/first.jpg', ar:{d:'', t:'أول مرة اتقابلنا', x:''}, en:{d:'', t:'The day we met', x:''}},
+  {img:'img/museum.jpg', ar:{d:'', t:'أول خروجة', x:''}, en:{d:'', t:'Our first outing', x:''}},
+  {img:'img/cover.jpg', ar:{d:'', t:'الخطوبة', x:''}, en:{d:'', t:'The engagement', x:''}},
+  {img:'', ar:{d:'٤ يناير ٢٠٢٧', t:'فرحنا', x:'ومستنيينكم تكمّلوا الحكاية معانا ♡'}, en:{d:'4 January 2027', t:'Our wedding', x:'And we can’t wait to write the next page with you ♡'}}
 ];
 /* ========================================================= */
 const q = new URLSearchParams(location.search);
@@ -595,7 +595,7 @@ $('#grail').innerHTML = VENUE_PICS.map((s, i) => '<div class="sc"><img src="' + 
 
 /* ---------- album camera ---------- */
 let camI = 0;
-const SEQ = (() => { const used = STORY.map(x => x.img), more = ALBUM.filter(p => !used.includes(p)).map(img => ({img, ar:{d:'', t:'', x:''}, en:{d:'', t:'', x:''}}));
+const SEQ = (() => { const used = STORY.map(x => x.img), more = ALBUM.filter(p => !used.includes(p)).map(img => ({img, ar:{d:'', t:'لحظات مننا ♡', x:''}, en:{d:'', t:'Little moments ♡', x:''}}));
   return [...STORY.slice(0, -1), ...more, STORY[STORY.length - 1]]; })();
 function camShow(){ const s = SEQ[camI], c = s[L], sh = $('#camShot'), u = s.img ? 'url("' + s.img + '")' : 'none';
   sh.querySelector('.bb').style.backgroundImage = u; sh.querySelector('.fg').style.backgroundImage = u; sh.classList.toggle('heart', !s.img);

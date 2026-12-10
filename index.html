@@ -70,9 +70,16 @@ body::before{content:"";position:fixed;inset:0;z-index:64;pointer-events:none;ba
 
 <style>
 #lang{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:60;font:700 15px/1 Amiri,serif;color:var(--cream);background:rgba(43,4,16,.5);backdrop-filter:blur(6px);border:1px solid rgba(232,200,140,.55);border-radius:999px;padding:10px 14px;min-height:42px;cursor:pointer}
-#scrollHint{position:fixed;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px));z-index:55;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;color:#f6e3a6;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .6s}
-#scrollHint i{width:14px;height:14px;border-right:2px solid #e8cf9a;border-bottom:2px solid #e8cf9a;transform:rotate(45deg);margin-top:-4px;animation:chev 1.4s ease-in-out infinite}#scrollHint i+i{animation-delay:.2s}
-@keyframes chev{0%{opacity:0;transform:translateY(-6px) rotate(45deg)}50%{opacity:1}100%{opacity:0;transform:translateY(8px) rotate(45deg)}}
+#scrollHint{position:fixed;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px));z-index:55;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0;transition:opacity .6s}
+#scrollHint em{font-style:normal;white-space:nowrap}
+#scrollHint span{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:rgba(43,4,16,.72);border:1px solid rgba(232,200,140,.75);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 18px rgba(232,200,140,.25);color:#f6e3a6;font:700 18px/1 Amiri,serif;animation:hintBob 1.6s ease-in-out infinite}
+[lang=en] #scrollHint span{font:600 16px/1 "Cormorant Garamond",serif;letter-spacing:.08em}
+#scrollHint b{display:inline-block;font-size:20px;animation:swipeUp 1.6s ease-in-out infinite}
+#scrollHint i{width:18px;height:18px;border-right:3px solid #e8cf9a;border-bottom:3px solid #e8cf9a;transform:rotate(45deg);margin-top:-6px;animation:chev 1.3s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+#scrollHint i:first-of-type{margin-top:10px}#scrollHint i+i{animation-delay:.18s}#scrollHint i+i+i{animation-delay:.36s}
+@keyframes chev{0%{opacity:0;transform:translateY(-8px) rotate(45deg)}50%{opacity:1}100%{opacity:0;transform:translateY(10px) rotate(45deg)}}
+@keyframes hintBob{50%{transform:translateY(6px)}}
+@keyframes swipeUp{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
 body.opened #scrollHint.on{opacity:1}
 #mus{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:12px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid rgba(232,200,140,.6);background:rgba(43,4,16,.55);backdrop-filter:blur(6px);color:#f6e3a6;font-size:20px;cursor:pointer}
 #mus[aria-pressed=true]{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
@@ -104,7 +111,7 @@ body.opened #scrollHint.on{opacity:1}
 #env.gone{opacity:0;transition:opacity .8s ease;pointer-events:none}
 </style>
 <button id="lang" type="button" aria-label="Switch language">EN</button>
-<div id="scrollHint" aria-hidden="true"><span data-i="scrollHint">اسحبوا لتحت</span><i></i><i></i></div>
+<div id="scrollHint" aria-hidden="true"><span><b>👆</b><em data-i="scrollHint">اسحبوا الشاشة لتحت</em></span><i></i><i></i><i></i></div>
 <button id="mus" type="button" aria-pressed="false" aria-label="Music" hidden>♪</button>
 <div id="env" role="dialog" aria-label="Invitation envelope">
   <div class="fw wT"><div class="fl velvet" id="fT"></div></div>
@@ -121,12 +128,14 @@ body.opened #scrollHint.on{opacity:1}
 </div>
 
 <style>
-#hero{min-height:100svh;padding:76px 0 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(90% 60% at 50% 30%,#7a0f33,rgba(92,10,36,0) 70%)}
+#hero{min-height:100svh;padding:56px 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(90% 60% at 50% 30%,#7a0f33,rgba(92,10,36,0) 70%)}
 #arch{width:min(280px,70vw);transform:scale(.92);opacity:0;transition:all 1.6s cubic-bezier(.2,.8,.2,1)}
 #hbow{position:absolute;left:50%;top:-9%;width:24%;transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
 body.opened #arch{transform:none;opacity:1}
 #cover{background-position:center 12%!important}
-#hero .greet{margin:26px 0 0;color:var(--mute);font-size:18px;min-height:1.6em}
+#hero .greet{margin:14px 0 0;color:var(--mute);font-size:18px;min-height:1.6em}
+#hero .greet:empty{display:none}
+#hero .names{margin-top:10px!important}
 #hero .names{font-size:clamp(42px,12vw,64px);color:#fff;margin:0 0 2px;padding:0 14px;text-shadow:0 2px 16px rgba(0,0,0,.4)}
 #hero .inv{margin:0;color:var(--cream);font-size:18px;padding:0 20px}
 #shk{margin-top:6px;font:inherit;font-size:15px;color:#f2d79b;opacity:.9;background:none;border:0;padding:10px 14px;cursor:pointer;text-decoration:underline dotted rgba(242,215,155,.5);text-underline-offset:6px}
@@ -536,7 +545,7 @@ const MODE = q.get('mode') || (cairo < '2027-01-04' ? 'before' : cairo === '2027
 
 const T = {
   ar:{toL:'إلى',toDef:'حبايبنا الغاليين',tap:'دوسوا على الختم عشان تفتحوا الدعوة',names:'محمود وأمنية',inv:'بيتشرفوا بدعوتكم لحضور فرحهم',
-    greet:n => 'أهلًا يا ' + n + ' ♡',shake:'دوسوا هنا وشوفوا هيحصل إيه 🌹',when:'الميعاد',dayDate:'الإتنين ٤ يناير ٢٠٢٧',hallLine:'قاعة لوسيال · فندق لوسيال',scratch:'خربشوا الكارت ✨',scrollHint:'اسحبوا لتحت',dWeek:'الإتنين',dNum:'٤',dMonth:'يناير ٢٠٢٧',dontForget:'متنسوش الميعاد 💍',tapDate:'👆 دوسوا على الكارت',scratch2:'عشان تعرفوا ميعاد الفرح',cakeT:'اتمنّوا لينا أمنية',cakeL:'غمّضوا عينيكم، اتمنّوا لينا أمنية حلوة، وانفخوا الشمع 🕯️',blow:'انفخوا في الموبايل 🌬️',blowNow:'يلا انفخوا جامد في الميكروفون… 🌬️',blowNo:'الميكروفون مش شغال، دوسوا على كل شمعة وهي تطفي',blowHint:'أو دوسوا على كل شمعة',cakeDone:'أمنيتكم وصلتلنا ♡ ربنا يخليكم لينا',relight:'ولّعوا الشمع تاني',sealT:'ختم دعوتك',sealL:'اختموا الكارت باسمكم واحفظوه ذكرى مننا',sealBtn:'اختموا الكارت 🔏',sealSave:'احفظوا الكارت',sealHere:'اختموا هنا',cardFor:'دعوة خاصة لـ',guestDef:'ضيفنا الغالي',invited:{m:'معزوم على فرح',f:'معزومة على فرح',p:'معزومين على فرح'},
+    greet:n => 'أهلًا يا ' + n + ' ♡',shake:'دوسوا هنا وشوفوا هيحصل إيه 🌹',when:'الميعاد',dayDate:'الإتنين ٤ يناير ٢٠٢٧',hallLine:'قاعة لوسيال · فندق لوسيال',scratch:'خربشوا الكارت ✨',scrollHint:'اسحبوا الشاشة لتحت',dWeek:'الإتنين',dNum:'٤',dMonth:'يناير ٢٠٢٧',dontForget:'متنسوش الميعاد 💍',tapDate:'👆 دوسوا على الكارت',scratch2:'عشان تعرفوا ميعاد الفرح',cakeT:'اتمنّوا لينا أمنية',cakeL:'غمّضوا عينيكم، اتمنّوا لينا أمنية حلوة، وانفخوا الشمع 🕯️',blow:'انفخوا في الموبايل 🌬️',blowNow:'يلا انفخوا جامد في الميكروفون… 🌬️',blowNo:'الميكروفون مش شغال، دوسوا على كل شمعة وهي تطفي',blowHint:'أو دوسوا على كل شمعة',cakeDone:'أمنيتكم وصلتلنا ♡ ربنا يخليكم لينا',relight:'ولّعوا الشمع تاني',sealT:'ختم دعوتك',sealL:'اختموا الكارت باسمكم واحفظوه ذكرى مننا',sealBtn:'اختموا الكارت 🔏',sealSave:'احفظوا الكارت',sealHere:'اختموا هنا',cardFor:'دعوة خاصة لـ',guestDef:'ضيفنا الغالي',invited:{m:'معزوم على فرح',f:'معزومة على فرح',p:'معزومين على فرح'},
     welcome:'أهلًا بيكم في فرحنا',countdown:'فاضل على فرحنا',days:'يوم',hours:'ساعة',mins:'دقيقة',strikeL:'ولّعوا الكبريت',
     hint1:'امسكوا عود الكبريت وقرّبوه من كل شمعة 🕯️',hint2:'يلا قرّبوا النار من كل شمعة.',hint3:'نوّرتوا طريقنا ♡',hintNo:'امسكوا عود الكبريت الأول.',
     cardline:'بيتشرفوا بحضوركم',storyT:'حكايتنا',albumT:'ألبومنا',albumL:'دوسوا على الكاميرا عشان تقلبوا صورنا',storyL:'من أول نظرة لحد فرحنا',dear:'حبايبنا وأهلنا،',
@@ -904,7 +913,7 @@ new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && audio &
 const hintEl = $('#scrollHint'); let hintDone = false;
 const hintCheck = () => { if (hintDone) return; if (scrollY > 120){ hintDone = true; hintEl.classList.remove('on'); setTimeout(() => hintEl.remove(), 700); } };
 addEventListener('scroll', hintCheck, {passive:true});
-new MutationObserver(() => { if (document.body.classList.contains('opened') && !hintDone) setTimeout(() => { if (!hintDone) hintEl.classList.add('on'); }, 1800); }).observe(document.body, {attributes:true, attributeFilter:['class']});
+new MutationObserver(() => { if (document.body.classList.contains('opened') && !hintDone) setTimeout(() => { if (!hintDone) hintEl.classList.add('on'); }, 1100); }).observe(document.body, {attributes:true, attributeFilter:['class']});
 function whenSeen(el, ms, fn, thr){ let t = null; new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && document.body.classList.contains('opened')){ if (!t) t = setTimeout(() => { t = null; fn(); }, ms); } else { clearTimeout(t); t = null; } }), {threshold:thr || .5}).observe(el); }
 // the guest's card seals itself if nobody presses the button

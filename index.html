@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Omnya &amp; Mahmoud</title>
+<title>Mahmoud &amp; Omnya</title>
 <meta name="claude:search" content="A vintage animated wedding invitation that opens like a lace envelope addressed to the guest and sealed with wax. Guests flip a gilded card to see the date, see gilded photo frames and the couple's story, tour the venue with an illustration and photos, play the zaffa drum, catch the bouquet in a mini game and reply by WhatsApp. Wine and raspberry with cream paper, gold filigree and script lettering, in Egyptian Arabic or English.">
-<meta name="description" content="أمنية ومحمود · الإتنين ٤ يناير ٢٠٢٧ · قاعة لوسيال، فندق لوسيال">
-<meta property="og:title" content="أمنية ومحمود · ٤ يناير ٢٠٢٧">
+<meta name="description" content="محمود وأمنية · الإتنين ٤ يناير ٢٠٢٧ · قاعة لوسيال، فندق لوسيال">
+<meta property="og:title" content="محمود وأمنية · ٤ يناير ٢٠٢٧">
 <meta property="og:description" content="معزومين على فرحنا 💌 دوسوا على الختم عشان تفتحوا الدعوة">
 <meta name="theme-color" content="#5c0a24">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,11 +131,11 @@ body.opened #arch{transform:none;opacity:1}
 #day p{margin:8px 0 18px;color:var(--cream)}
 </style>
 <section id="hero">
-  <div id="arch" class="fr"><div class="fp" id="cover" role="img" aria-label="Omnya and Mahmoud" style="left:15.6%;top:19.2%;right:15.8%;bottom:15%"></div><img class="fi" src="a/frame_oval.webp" alt=""><img src="a/bow_pink.webp" alt="" id="hbow"></div>
+  <div id="arch" class="fr"><div class="fp" id="cover" role="img" aria-label="Mahmoud and Omnya" style="left:15.6%;top:19.2%;right:15.8%;bottom:15%"></div><img class="fi" src="a/frame_oval.webp" alt=""><img src="a/bow_pink.webp" alt="" id="hbow"></div>
   <div class="bfly" style="right:8%;top:120px"><img src="a/butterfly.webp" alt=""></div>
   <img class="tw" src="a/star1.webp" alt="" style="left:12%;top:18%"><img class="tw" src="a/star1.webp" alt="" style="right:14%;top:52%;animation-delay:1.2s;width:16px"><img class="tw" src="a/star1.webp" alt="" style="left:18%;top:60%;animation-delay:2s;width:14px">
   <p class="greet rise" id="greet"></p>
-  <h1 class="names script rise" data-i="names">أمنية ومحمود</h1>
+  <h1 class="names script rise" data-i="names">محمود وأمنية</h1>
   <p class="inv rise" data-i="inv">بيتشرفوا بدعوتكم لحضور فرحهم</p>
   <svg class="div rise" aria-hidden="true"><use href="#divider"/></svg>
 </section>
@@ -322,7 +322,7 @@ body.opened #arch{transform:none;opacity:1}
 <section id="scene" aria-label="Photos">
   <div id="stage">
     <div id="chand"><img src="a/chand_crystal.webp" alt=""></div>
-    <div id="card"><img src="a/lace_env.webp" alt=""><div class="cin"><div class="nm script" data-i="names">أمنية ومحمود</div><p data-i="cardline">بيتشرفوا بحضوركم</p></div></div>
+    <div id="card"><img src="a/lace_env.webp" alt=""><div class="cin"><div class="nm script" data-i="names">محمود وأمنية</div><p data-i="cardline">بيتشرفوا بحضوركم</p></div></div>
     <div class="gf fr" style="left:-2%;top:70px;width:112px;--r:-8deg;--fx:120px;--fy:140px"><div class="fp" style="left:15.6%;top:19.2%;right:15.8%;bottom:15%"></div><img class="fi" src="a/frame_oval.webp" alt=""></div>
     <div class="gf fr" style="right:-2%;top:64px;width:116px;--r:7deg;--fx:-120px;--fy:150px"><div class="fp" style="left:17.2%;top:17.9%;right:18%;bottom:12.7%"></div><img class="fi" src="a/frame_oval2.webp" alt=""></div>
     <div class="gf fr" style="left:0;top:400px;width:104px;--r:5deg;--fx:110px;--fy:-90px"><div class="fp" style="left:17.2%;top:17.9%;right:18%;bottom:12.7%"></div><img class="fi" src="a/frame_oval2.webp" alt=""></div>
@@ -490,7 +490,7 @@ body.opened #arch{transform:none;opacity:1}
 #end footer{margin-top:42px;color:var(--mute);font-size:16px}
 </style>
 <section id="end">
-  <div id="pearls"><img class="wis" src="a/wisteria.webp" alt=""><div class="mono rise">O &amp; M</div><img class="prl l" src="a/pearls.webp" alt=""><img class="prl r" src="a/pearls.webp" alt=""></div>
+  <div id="pearls"><img class="wis" src="a/wisteria.webp" alt=""><div class="mono rise">M &amp; O</div><img class="prl l" src="a/pearls.webp" alt=""><img class="prl r" src="a/pearls.webp" alt=""></div>
   <div class="wrap">
     <p class="line script rise" data-i="close">فرحتنا مش هتكمل من غيركم</p>
     <div class="row rise">
@@ -530,7 +530,7 @@ const cairo = new Date().toLocaleDateString('en-CA', {timeZone:'Africa/Cairo'});
 const MODE = q.get('mode') || (cairo < '2027-01-04' ? 'before' : cairo === '2027-01-04' ? 'day' : 'after');
 
 const T = {
-  ar:{toL:'إلى',toDef:'حبايبنا الغاليين',tap:'دوسوا على الختم عشان تفتحوا الدعوة',names:'أمنية ومحمود',inv:'بيتشرفوا بدعوتكم لحضور فرحهم',
+  ar:{toL:'إلى',toDef:'حبايبنا الغاليين',tap:'دوسوا على الختم عشان تفتحوا الدعوة',names:'محمود وأمنية',inv:'بيتشرفوا بدعوتكم لحضور فرحهم',
     greet:n => 'أهلًا يا ' + n + ' ♡',shake:'دوسوا هنا وشوفوا هيحصل إيه 🌹',when:'الميعاد',dayDate:'الإتنين ٤ يناير ٢٠٢٧',hallLine:'قاعة لوسيال · فندق لوسيال',scratch:'خربشوا الكارت ✨',dWeek:'الإتنين',dNum:'٤',dMonth:'يناير ٢٠٢٧',dontForget:'متنسوش الميعاد 💍',tapDate:'👆 دوسوا على الكارت',scratch2:'عشان تعرفوا ميعاد الفرح',cakeT:'اتمنّوا لينا أمنية',cakeL:'غمّضوا عينيكم، اتمنّوا لينا أمنية حلوة، وانفخوا الشمع 🕯️',blow:'انفخوا في الموبايل 🌬️',blowNow:'يلا انفخوا جامد في الميكروفون… 🌬️',blowNo:'الميكروفون مش شغال، دوسوا على كل شمعة وهي تطفي',blowHint:'أو دوسوا على كل شمعة',cakeDone:'أمنيتكم وصلتلنا ♡ ربنا يخليكم لينا',relight:'ولّعوا الشمع تاني',sealT:'ختم دعوتك',sealL:'اختموا الكارت باسمكم واحفظوه ذكرى مننا',sealBtn:'اختموا الكارت 🔏',sealSave:'احفظوا الكارت',sealHere:'اختموا هنا',cardFor:'دعوة خاصة لـ',guestDef:'ضيفنا الغالي',invited:{m:'معزوم على فرح',f:'معزومة على فرح',p:'معزومين على فرح'},
     welcome:'أهلًا بيكم في فرحنا',countdown:'فاضل على فرحنا',days:'يوم',hours:'ساعة',mins:'دقيقة',strikeL:'ولّعوا الكبريت',
     hint1:'امسكوا عود الكبريت وقرّبوه من كل شمعة 🕯️',hint2:'يلا قرّبوا النار من كل شمعة.',hint3:'نوّرتوا طريقنا ♡',hintNo:'امسكوا عود الكبريت الأول.',
@@ -542,12 +542,12 @@ const T = {
     gT:'التقط البوكيه',gL:'حرّكوا الإيدين يمين وشمال وامسكوا البوكيه قبل ما يقع',throw:'ارمي البوكيه',again:'ارمي تاني',gWin:'مسكت البوكيه! 💍 الدور عليك إن شاء الله',gMiss:'يا خسارة! قرّبت… جرّب تاني',
     rsvpT:'هتنوّرونا؟',rsvpL:'عرّفونا عشان نجهزلكم مكانكم',yes:{m:'جاي إن شاء الله',f:'جاية إن شاء الله',p:'جايين إن شاء الله'},no:{m:'مش هقدر آجي للأسف',f:'مش هقدر آجي للأسف',p:'مش هنقدر نيجي للأسف'},
     many:'كام فرد جايين؟',yourName:'اسمك',sendR:'ابعتوا الرد على واتساب',wishL:'ابعتولنا دعوة حلوة',sendW:'ابعتوها على واتساب',pickFirst:'اختاروا جايين ولا لأ الأول',
-    msgYes:(n, k) => 'أهلًا أمنية ومحمود 💍\nأنا ' + (n || '…') + '، جاي/ة الفرح إن شاء الله يوم ٤ يناير' + (k > 1 ? '، وهنكون ' + arNum(k) + ' أفراد' : '') + ' ♡',
-    msgNo:n => 'أهلًا أمنية ومحمود 💍\nأنا ' + (n || '…') + '، للأسف مش هقدر أحضر الفرح يوم ٤ يناير. ألف مبروك ويتمّم بخير ♡',
+    msgYes:(n, k) => 'أهلًا محمود وأمنية 💍\nأنا ' + (n || '…') + '، جاي/ة الفرح إن شاء الله يوم ٤ يناير' + (k > 1 ? '، وهنكون ' + arNum(k) + ' أفراد' : '') + ' ♡',
+    msgNo:n => 'أهلًا محمود وأمنية 💍\nأنا ' + (n || '…') + '، للأسف مش هقدر أحضر الفرح يوم ٤ يناير. ألف مبروك ويتمّم بخير ♡',
     msgWish:(n, w) => '💌 ' + w + (n ? '\n— ' + n : ''),
     dayT:'النهارده الفرح 🎉',dayP:'مستنيينكم الساعة ٧ بالليل في قاعة لوسيال، فندق لوسيال',dayB:'افتحوا الخريطة',afterT:'شكرًا إنكم نوّرتونا ♡',afterP:'فرحتنا كملت بيكم. ربنا يخليكم لينا ويفرّحنا بيكم دايمًا.',afterB:'شوفوا صور الفرح',married:'اتجوزنا ♡',
-    close:'فرحتنا مش هتكمل من غيركم',cal:'ضيفوا الميعاد على الكالندر',replay:'افتحوا الظرف تاني',foot:'أمنية ومحمود · ٤ يناير ٢٠٢٧ · قاعة لوسيال، فندق لوسيال',lang:'EN',today:'النهارده الفرح ♡'},
-  en:{toL:'To',toDef:'Our dearest ones',tap:'Tap the seal to open',names:'Omnya & Mahmoud',inv:'request the pleasure of your company at their wedding',
+    close:'فرحتنا مش هتكمل من غيركم',cal:'ضيفوا الميعاد على الكالندر',replay:'افتحوا الظرف تاني',foot:'محمود وأمنية · ٤ يناير ٢٠٢٧ · قاعة لوسيال، فندق لوسيال',lang:'EN',today:'النهارده الفرح ♡'},
+  en:{toL:'To',toDef:'Our dearest ones',tap:'Tap the seal to open',names:'Mahmoud & Omnya',inv:'request the pleasure of your company at their wedding',
     greet:n => 'Dear ' + n + ' ♡',shake:'Tap here and see what happens 🌹',when:'Save the date',dayDate:'Monday, 4 January 2027',hallLine:'Le Ciel Hall · Le Ciel Hotel',scratch:'Scratch here ✨',dWeek:'Monday',dNum:'4',dMonth:'January 2027',dontForget:'Save the date 💍',tapDate:'👆 Tap the card',scratch2:'to reveal our wedding date',cakeT:'Make a wish for us',cakeL:'Close your eyes, make a wish for us, and blow out the candles 🕯️',blow:'Blow into your phone 🌬️',blowNow:'Blow hard into the microphone… 🌬️',blowNo:'The mic isn’t available — tap each candle to blow it out',blowHint:'or tap each candle',cakeDone:'Your wish reached us ♡ thank you',relight:'Light the candles again',sealT:'Your sealed invitation',sealL:'Seal the card with your name and keep it as a keepsake',sealBtn:'Seal the card 🔏',sealSave:'Save the card',sealHere:'seal here',cardFor:'A special invitation for',guestDef:'our dear guest',invited:{m:'You’re invited to the wedding of',f:'You’re invited to the wedding of',p:'You’re invited to the wedding of'},
     welcome:'Welcome to our wedding',countdown:'The countdown',days:'Days',hours:'Hours',mins:'Minutes',strikeL:'Strike to light',
     hint1:'Pick up the match and bring the flame to each candle 🕯️',hint2:'Now bring the flame to each candle.',hint3:'Thank you for lighting our way ♡',hintNo:'Pick up the match first.',
@@ -559,11 +559,11 @@ const T = {
     gT:'Catch the bouquet',gL:'Slide the hands left and right and catch the bouquet before it lands',throw:'Throw the bouquet',again:'Throw again',gWin:'You caught it! 💍 You’re next',gMiss:'So close! Try again',
     rsvpT:'Will you join us?',rsvpL:'Let us know so we can save your seat',yes:{m:"I'll be there",f:"I'll be there",p:"We'll be there"},no:{m:"Sadly I can't",f:"Sadly I can't",p:"Sadly we can't"},
     many:'How many of you?',yourName:'Your name',sendR:'Send reply on WhatsApp',wishL:'Send us your wishes',sendW:'Send on WhatsApp',pickFirst:'Choose yes or no first',
-    msgYes:(n, k) => 'Hi Omnya & Mahmoud 💍\nThis is ' + (n || '…') + " — I'll be at the wedding on 4 January" + (k > 1 ? ', we will be ' + k : '') + ' ♡',
-    msgNo:n => 'Hi Omnya & Mahmoud 💍\nThis is ' + (n || '…') + " — sadly I can't make it on 4 January. Congratulations! ♡",
+    msgYes:(n, k) => 'Hi Mahmoud & Omnya 💍\nThis is ' + (n || '…') + " — I'll be at the wedding on 4 January" + (k > 1 ? ', we will be ' + k : '') + ' ♡',
+    msgNo:n => 'Hi Mahmoud & Omnya 💍\nThis is ' + (n || '…') + " — sadly I can't make it on 4 January. Congratulations! ♡",
     msgWish:(n, w) => '💌 ' + w + (n ? '\n— ' + n : ''),
     dayT:'Today is the day 🎉',dayP:'We’re waiting for you at 7 PM, Le Ciel Hall, Le Ciel Hotel',dayB:'Get directions',afterT:'Thank you for being there ♡',afterP:'Our day was complete because of you.',afterB:'See the wedding photos',married:'Just married ♡',
-    close:"Our day won't be complete without you",cal:'Add to calendar',replay:'Replay envelope',foot:'Omnya & Mahmoud · 04.01.2027 · Le Ciel Hall, Le Ciel Hotel, Cairo',lang:'عربي',today:'Today is the day ♡'}
+    close:"Our day won't be complete without you",cal:'Add to calendar',replay:'Replay envelope',foot:'Mahmoud & Omnya · 04.01.2027 · Le Ciel Hall, Le Ciel Hotel, Cairo',lang:'عربي',today:'Today is the day ♡'}
 };
 let L = 'ar'; try { L = localStorage.getItem('om-lang') || 'ar'; } catch(e){}
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -831,7 +831,7 @@ $$('section .rise').forEach(e => { if (!e.closest('#hero')) io.observe(e); });
 ['#stage', '#venue', '#end', '#letter'].forEach(s => io.observe($(s)));
 
 /* ---------- calendar ---------- */
-$('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Omnya & Mahmoud — Wedding ♡ فرح أمنية ومحمود') + '&dates=20270104T170000Z/20270104T220000Z&location=' + encodeURIComponent('Le Ciel Hall, Le Ciel Hotel, Abdel Wahab El Qady St., off Salah Salem Rd., Heliopolis, Cairo') + '&details=' + encodeURIComponent(MAPS);
+$('#cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Mahmoud & Omnya — Wedding ♡ فرح محمود وأمنية') + '&dates=20270104T170000Z/20270104T220000Z&location=' + encodeURIComponent('Le Ciel Hall, Le Ciel Hotel, Abdel Wahab El Qady St., off Salah Salem Rd., Heliopolis, Cairo') + '&details=' + encodeURIComponent(MAPS);
 $('#cal').target = '_blank'; $('#cal').rel = 'noopener';
 
 /* ---------- floating gold dust + soft bokeh over the whole page ---------- */
@@ -864,7 +864,7 @@ function wax(x, cx, cy, r, label, ar){ x.save();
   x.fillStyle = 'rgba(25,0,6,.7)'; x.fillText(label, cx + 2, ty + 2.4); x.fillStyle = 'rgba(255,200,215,.5)'; x.fillText(label, cx - 1.4, ty - 1.6); x.fillStyle = '#9d1f47'; x.fillText(label, cx, ty);
   const gl = x.createRadialGradient(cx - r * .38, cy - r * .45, 0, cx - r * .38, cy - r * .45, r * .55); gl.addColorStop(0, 'rgba(255,255,255,.25)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gl; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill();
   x.restore(); }
-function sealLabel(){ const n = (G.to || '').trim(); if (!n) return L === 'ar' ? 'أ♡م' : 'O♡M'; const w = n.split(/\s+/)[0]; return [...w].length <= 6 ? w : [...w][0]; }
+function sealLabel(){ const n = (G.to || '').trim(); if (!n) return L === 'ar' ? 'م♡أ' : 'M♡O'; const w = n.split(/\s+/)[0]; return [...w].length <= 6 ? w : [...w][0]; }
 function drawCard(){ if (!cx2d) return; const W = 600, H = 840, x = cx2d, D = T[L], ar = L === 'ar', serif = ar ? 'Amiri,serif' : '"Cormorant Garamond",serif', script = ar ? '"Aref Ruqaa",serif' : '"Pinyon Script",cursive';
   x.save(); x.clearRect(0, 0, W, H); x.fillStyle = '#f8efdf'; x.fillRect(0, 0, W, H);
   if (PAPER.complete && PAPER.naturalWidth){ const s = Math.max(W / PAPER.naturalWidth, H / PAPER.naturalHeight); x.drawImage(PAPER, (W - PAPER.naturalWidth * s) / 2, (H - PAPER.naturalHeight * s) / 2, PAPER.naturalWidth * s, PAPER.naturalHeight * s); }
@@ -888,8 +888,8 @@ $('#sealBtn').onclick = () => { if (sealed) return; const fx2 = $('#sealFx'), c2
   fx2.classList.remove('go'); void fx2.offsetWidth; fx2.classList.add('go'); ac();
   setTimeout(() => { sealed = true; drawCard(); fx2.classList.remove('go'); fx2.style.opacity = 0; setTimeout(() => fx2.style.opacity = '', 50); cardCv.classList.remove('thud'); void cardCv.offsetWidth; cardCv.classList.add('thud'); sWax(); doum(); if (navigator.vibrate) navigator.vibrate(40);
     $('#sealBtn').hidden = true; $('#sealSave').hidden = false; confetti($('#cardW')); }, 380); };
-$('#sealSave').onclick = () => cardCv.toBlob(b => { if (!b) return; const name = 'Omnya-Mahmoud-invitation.png', f = new File([b], name, {type:'image/png'});
-  if (navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f], title:'Omnya & Mahmoud'}).catch(() => {});
+$('#sealSave').onclick = () => cardCv.toBlob(b => { if (!b) return; const name = 'Mahmoud-Omnya-invitation.png', f = new File([b], name, {type:'image/png'});
+  if (navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f], title:'Mahmoud & Omnya'}).catch(() => {});
   else { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } }, 'image/png');
 document.fonts && document.fonts.ready.then(() => drawCard());
 

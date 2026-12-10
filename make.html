@@ -58,7 +58,7 @@ const ART = 'https://claude.ai/artifact/2pweppg4GQDeKqpiEuYw2t';
 const base = /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname) ? location.href.replace(/make\.html.*$/, '').replace(/[?#].*$/, '') : ART;
 const hex = t => [...new TextEncoder().encode(t)].map(b => b.toString(16).padStart(2, '0')).join('');
 let g = 'p', sent = []; try { sent = JSON.parse(localStorage.getItem('om-sent') || '[]'); } catch(e){}
-const tpl = (n, link) => 'أهلًا ' + (n || '') + ' 💌\nيسعدنا ويشرفنا حضوركم فرح أمنية ومحمود يوم الإتنين ٤ يناير ٢٠٢٧ في قاعة لوسيال، فندق لوسيال.\nافتحوا الدعوة من هنا ♡\n' + link;
+const tpl = (n, link) => 'أهلًا ' + (n || '') + ' 💌\nيسعدنا ويشرفنا حضوركم فرح محمود وأمنية يوم الإتنين ٤ يناير ٢٠٢٧ في قاعة لوسيال، فندق لوسيال.\nافتحوا الدعوة من هنا ♡\n' + link;
 let edited = false;
 function link(){ const n = $('#nm').value.trim().slice(0, 60), k = Math.min(12, Math.max(1, +$('#n').value || 1)); return n ? base + '#' + g + k + 'x' + hex(n) : base; }
 function upd(){ const l = link(), n = $('#nm').value.trim(); if (!edited) $('#msg').value = tpl(n, l); $('#link').textContent = l;

@@ -70,6 +70,10 @@ body::before{content:"";position:fixed;inset:0;z-index:64;pointer-events:none;ba
 
 <style>
 #lang{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:60;font:700 15px/1 Amiri,serif;color:var(--cream);background:rgba(43,4,16,.5);backdrop-filter:blur(6px);border:1px solid rgba(232,200,140,.55);border-radius:999px;padding:10px 14px;min-height:42px;cursor:pointer}
+#scrollHint{position:fixed;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px));z-index:55;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;color:#f6e3a6;font-size:15px;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .6s}
+#scrollHint i{width:14px;height:14px;border-right:2px solid #e8cf9a;border-bottom:2px solid #e8cf9a;transform:rotate(45deg);margin-top:-4px;animation:chev 1.4s ease-in-out infinite}#scrollHint i+i{animation-delay:.2s}
+@keyframes chev{0%{opacity:0;transform:translateY(-6px) rotate(45deg)}50%{opacity:1}100%{opacity:0;transform:translateY(8px) rotate(45deg)}}
+body.opened #scrollHint.on{opacity:1}
 #mus{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:12px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid rgba(232,200,140,.6);background:rgba(43,4,16,.55);backdrop-filter:blur(6px);color:#f6e3a6;font-size:20px;cursor:pointer}
 #mus[aria-pressed=true]{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 #env{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 50%,#8d1038,#4a0719 75%);perspective:1400px;overflow:hidden}
@@ -100,6 +104,7 @@ body::before{content:"";position:fixed;inset:0;z-index:64;pointer-events:none;ba
 #env.gone{opacity:0;transition:opacity .8s ease;pointer-events:none}
 </style>
 <button id="lang" type="button" aria-label="Switch language">EN</button>
+<div id="scrollHint" aria-hidden="true"><span data-i="scrollHint">اسحبوا لتحت</span><i></i><i></i></div>
 <button id="mus" type="button" aria-pressed="false" aria-label="Music" hidden>♪</button>
 <div id="env" role="dialog" aria-label="Invitation envelope">
   <div class="fw wT"><div class="fl velvet" id="fT"></div></div>
@@ -531,7 +536,7 @@ const MODE = q.get('mode') || (cairo < '2027-01-04' ? 'before' : cairo === '2027
 
 const T = {
   ar:{toL:'إلى',toDef:'حبايبنا الغاليين',tap:'دوسوا على الختم عشان تفتحوا الدعوة',names:'محمود وأمنية',inv:'بيتشرفوا بدعوتكم لحضور فرحهم',
-    greet:n => 'أهلًا يا ' + n + ' ♡',shake:'دوسوا هنا وشوفوا هيحصل إيه 🌹',when:'الميعاد',dayDate:'الإتنين ٤ يناير ٢٠٢٧',hallLine:'قاعة لوسيال · فندق لوسيال',scratch:'خربشوا الكارت ✨',dWeek:'الإتنين',dNum:'٤',dMonth:'يناير ٢٠٢٧',dontForget:'متنسوش الميعاد 💍',tapDate:'👆 دوسوا على الكارت',scratch2:'عشان تعرفوا ميعاد الفرح',cakeT:'اتمنّوا لينا أمنية',cakeL:'غمّضوا عينيكم، اتمنّوا لينا أمنية حلوة، وانفخوا الشمع 🕯️',blow:'انفخوا في الموبايل 🌬️',blowNow:'يلا انفخوا جامد في الميكروفون… 🌬️',blowNo:'الميكروفون مش شغال، دوسوا على كل شمعة وهي تطفي',blowHint:'أو دوسوا على كل شمعة',cakeDone:'أمنيتكم وصلتلنا ♡ ربنا يخليكم لينا',relight:'ولّعوا الشمع تاني',sealT:'ختم دعوتك',sealL:'اختموا الكارت باسمكم واحفظوه ذكرى مننا',sealBtn:'اختموا الكارت 🔏',sealSave:'احفظوا الكارت',sealHere:'اختموا هنا',cardFor:'دعوة خاصة لـ',guestDef:'ضيفنا الغالي',invited:{m:'معزوم على فرح',f:'معزومة على فرح',p:'معزومين على فرح'},
+    greet:n => 'أهلًا يا ' + n + ' ♡',shake:'دوسوا هنا وشوفوا هيحصل إيه 🌹',when:'الميعاد',dayDate:'الإتنين ٤ يناير ٢٠٢٧',hallLine:'قاعة لوسيال · فندق لوسيال',scratch:'خربشوا الكارت ✨',scrollHint:'اسحبوا لتحت',dWeek:'الإتنين',dNum:'٤',dMonth:'يناير ٢٠٢٧',dontForget:'متنسوش الميعاد 💍',tapDate:'👆 دوسوا على الكارت',scratch2:'عشان تعرفوا ميعاد الفرح',cakeT:'اتمنّوا لينا أمنية',cakeL:'غمّضوا عينيكم، اتمنّوا لينا أمنية حلوة، وانفخوا الشمع 🕯️',blow:'انفخوا في الموبايل 🌬️',blowNow:'يلا انفخوا جامد في الميكروفون… 🌬️',blowNo:'الميكروفون مش شغال، دوسوا على كل شمعة وهي تطفي',blowHint:'أو دوسوا على كل شمعة',cakeDone:'أمنيتكم وصلتلنا ♡ ربنا يخليكم لينا',relight:'ولّعوا الشمع تاني',sealT:'ختم دعوتك',sealL:'اختموا الكارت باسمكم واحفظوه ذكرى مننا',sealBtn:'اختموا الكارت 🔏',sealSave:'احفظوا الكارت',sealHere:'اختموا هنا',cardFor:'دعوة خاصة لـ',guestDef:'ضيفنا الغالي',invited:{m:'معزوم على فرح',f:'معزومة على فرح',p:'معزومين على فرح'},
     welcome:'أهلًا بيكم في فرحنا',countdown:'فاضل على فرحنا',days:'يوم',hours:'ساعة',mins:'دقيقة',strikeL:'ولّعوا الكبريت',
     hint1:'امسكوا عود الكبريت وقرّبوه من كل شمعة 🕯️',hint2:'يلا قرّبوا النار من كل شمعة.',hint3:'نوّرتوا طريقنا ♡',hintNo:'امسكوا عود الكبريت الأول.',
     cardline:'بيتشرفوا بحضوركم',storyT:'حكايتنا',albumT:'ألبومنا',albumL:'دوسوا على الكاميرا عشان تقلبوا صورنا',storyL:'من أول نظرة لحد فرحنا',dear:'حبايبنا وأهلنا،',
@@ -548,7 +553,7 @@ const T = {
     dayT:'النهارده الفرح 🎉',dayP:'مستنيينكم الساعة ٧ بالليل في قاعة لوسيال، فندق لوسيال',dayB:'افتحوا الخريطة',afterT:'شكرًا إنكم نوّرتونا ♡',afterP:'فرحتنا كملت بيكم. ربنا يخليكم لينا ويفرّحنا بيكم دايمًا.',afterB:'شوفوا صور الفرح',married:'اتجوزنا ♡',
     close:'فرحتنا مش هتكمل من غيركم',cal:'ضيفوا الميعاد على الكالندر',replay:'افتحوا الظرف تاني',foot:'محمود وأمنية · ٤ يناير ٢٠٢٧ · قاعة لوسيال، فندق لوسيال',lang:'EN',today:'النهارده الفرح ♡'},
   en:{toL:'To',toDef:'Our dearest ones',tap:'Tap the seal to open',names:'Mahmoud & Omnya',inv:'request the pleasure of your company at their wedding',
-    greet:n => 'Dear ' + n + ' ♡',shake:'Tap here and see what happens 🌹',when:'Save the date',dayDate:'Monday, 4 January 2027',hallLine:'Le Ciel Hall · Le Ciel Hotel',scratch:'Scratch here ✨',dWeek:'Monday',dNum:'4',dMonth:'January 2027',dontForget:'Save the date 💍',tapDate:'👆 Tap the card',scratch2:'to reveal our wedding date',cakeT:'Make a wish for us',cakeL:'Close your eyes, make a wish for us, and blow out the candles 🕯️',blow:'Blow into your phone 🌬️',blowNow:'Blow hard into the microphone… 🌬️',blowNo:'The mic isn’t available — tap each candle to blow it out',blowHint:'or tap each candle',cakeDone:'Your wish reached us ♡ thank you',relight:'Light the candles again',sealT:'Your sealed invitation',sealL:'Seal the card with your name and keep it as a keepsake',sealBtn:'Seal the card 🔏',sealSave:'Save the card',sealHere:'seal here',cardFor:'A special invitation for',guestDef:'our dear guest',invited:{m:'You’re invited to the wedding of',f:'You’re invited to the wedding of',p:'You’re invited to the wedding of'},
+    greet:n => 'Dear ' + n + ' ♡',shake:'Tap here and see what happens 🌹',when:'Save the date',dayDate:'Monday, 4 January 2027',hallLine:'Le Ciel Hall · Le Ciel Hotel',scratch:'Scratch here ✨',scrollHint:'Scroll down',dWeek:'Monday',dNum:'4',dMonth:'January 2027',dontForget:'Save the date 💍',tapDate:'👆 Tap the card',scratch2:'to reveal our wedding date',cakeT:'Make a wish for us',cakeL:'Close your eyes, make a wish for us, and blow out the candles 🕯️',blow:'Blow into your phone 🌬️',blowNow:'Blow hard into the microphone… 🌬️',blowNo:'The mic isn’t available — tap each candle to blow it out',blowHint:'or tap each candle',cakeDone:'Your wish reached us ♡ thank you',relight:'Light the candles again',sealT:'Your sealed invitation',sealL:'Seal the card with your name and keep it as a keepsake',sealBtn:'Seal the card 🔏',sealSave:'Save the card',sealHere:'seal here',cardFor:'A special invitation for',guestDef:'our dear guest',invited:{m:'You’re invited to the wedding of',f:'You’re invited to the wedding of',p:'You’re invited to the wedding of'},
     welcome:'Welcome to our wedding',countdown:'The countdown',days:'Days',hours:'Hours',mins:'Minutes',strikeL:'Strike to light',
     hint1:'Pick up the match and bring the flame to each candle 🕯️',hint2:'Now bring the flame to each candle.',hint3:'Thank you for lighting our way ♡',hintNo:'Pick up the match first.',
     cardline:'request the honour of your presence',storyT:'Our story',albumT:'Our album',albumL:'Tap the camera to flip through our photos',storyL:'From the first look to our wedding',dear:'Dear friends and family,',
@@ -604,7 +609,8 @@ function camShow(){ const s = SEQ[camI], c = s[L], sh = $('#camShot'), u = s.img
 SEQ.forEach(x => { if (x.img){ const im = new Image(); im.src = x.img; } });
 function shutter(){ const c = ac(); if (!c) return; const t = c.currentTime, n = Math.floor(c.sampleRate * .06), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
   for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = c.createBufferSource(), f = c.createBiquadFilter(); s.buffer = b; f.type = 'highpass'; f.frequency.value = 1800; s.connect(f).connect(c.destination); s.start(t); }
-$('#cam').addEventListener('click', () => { camI = (camI + 1) % SEQ.length; $('#cam').classList.add('used'); const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); shutter();
+let camAuto = false, camTapAt = 0;
+$('#cam').addEventListener('click', () => { camI = (camI + 1) % SEQ.length; if (!camAuto){ $('#cam').classList.add('used'); camTapAt = Date.now(); shutter(); } const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
   $('#scap').classList.add('fade'); setTimeout(() => { camShow(); $('#scap').classList.remove('fade'); }, 140); });
 camShow();
 
@@ -894,6 +900,22 @@ $('#sealSave').onclick = () => cardCv.toBlob(b => { if (!b) return; const name =
 document.fonts && document.fonts.ready.then(() => drawCard());
 
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && audio && !SONG && !endPlayed){ endPlayed = true; songOn(); } }), {threshold:.35}).observe($('#zaffa'));
+/* ---------- scroll hint + things that happen by themselves ---------- */
+const hintEl = $('#scrollHint'); let hintDone = false;
+const hintCheck = () => { if (hintDone) return; if (scrollY > 120){ hintDone = true; hintEl.classList.remove('on'); setTimeout(() => hintEl.remove(), 700); } };
+addEventListener('scroll', hintCheck, {passive:true});
+new MutationObserver(() => { if (document.body.classList.contains('opened') && !hintDone) setTimeout(() => { if (!hintDone) hintEl.classList.add('on'); }, 1800); }).observe(document.body, {attributes:true, attributeFilter:['class']});
+function whenSeen(el, ms, fn, thr){ let t = null; new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && document.body.classList.contains('opened')){ if (!t) t = setTimeout(() => { t = null; fn(); }, ms); } else { clearTimeout(t); t = null; } }), {threshold:thr || .5}).observe(el); }
+// the guest's card seals itself if nobody presses the button
+whenSeen($('#gcard'), 2200, () => { if (!sealed) $('#sealBtn').click(); }, .6);
+// the date card turns over once by itself, then back
+let autoFlipped = false;
+whenSeen(scrC, 4200, () => { if (autoFlipped || scrC.classList.contains('seen')) return; autoFlipped = true; flipCard(); setTimeout(() => { if (scrC.classList.contains('flip')) flipCard(); }, 3600); }, .7);
+// the camera flips through the photos by itself while it is on screen
+let camSeen = false; new IntersectionObserver(es => es.forEach(e => camSeen = e.isIntersecting), {threshold:.5}).observe($('#cam'));
+setInterval(() => { if (camSeen && document.body.classList.contains('opened') && Date.now() - camTapAt > 6000){ camAuto = true; $('#cam').click(); camAuto = false; } }, 3000);
+
 apply(); addEventListener('resize', () => { if (!scratched) drawFoil(); });
 document.fonts && document.fonts.ready.then(() => { if (!scratched) drawFoil(); });
 }

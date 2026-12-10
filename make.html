@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>دعوات الضيوف</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* the couple's private page: type a guest's name, get their personal invitation link */
+:root{--wine:#5c0a24;--paper:#f8efdf;--gold:#c9a25e;--gold2:linear-gradient(135deg,#f6e3a6,#b8893f 30%,#fbecbf 50%,#9c7432 75%,#e9cf8f);--ink:#4a0719}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wine);color:var(--ink);font:18px/1.6 Amiri,serif;padding:24px 16px 60px}
+.card{max-width:520px;margin:0 auto;background:var(--paper);padding:28px 22px;position:relative;box-shadow:0 18px 36px rgba(0,0,0,.4)}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold);outline:1px solid rgba(201,162,94,.45);outline-offset:-4px;pointer-events:none}
+h1{font:700 34px/1.3 "Aref Ruqaa",serif;color:#9b1240;margin:0;text-align:center}
+.sub{text-align:center;margin:4px 0 18px;color:#7a4a56}
+label{display:block;margin:14px 0 6px;font-weight:700}
+input,textarea{width:100%;font:18px/1.5 Amiri,serif;color:var(--ink);background:#fffaf1;border:1px solid var(--gold);border-radius:10px;padding:10px 14px}
+textarea{min-height:120px}
+.seg{display:flex;gap:8px}.seg button{flex:1}
+button,.btn{font:700 17px/1 Amiri,serif;border-radius:999px;border:1px solid var(--gold);background:#fff;color:var(--ink);padding:12px 16px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button[aria-pressed=true],.gold{background:var(--gold2);border-color:#e9cf8f}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row>*{flex:1 1 140px}
+#link{direction:ltr;font-size:14px;word-break:break-all;background:#fff;border:1px dashed var(--gold);border-radius:10px;padding:10px;margin-top:14px;min-height:44px}
+.ok{color:#2e7d4f;font-weight:700;min-height:1.6em;text-align:center;margin-top:8px}
+h2{font:700 22px/1.4 Amiri,serif;margin:28px 0 8px;color:#9b1240}
+.list div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ead8bd;padding:8px 0}
+.list small{color:#7a4a56}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>دعوة باسم كل ضيف</h1>
+  <p class="sub">اكتبي اسم الضيف زي ما هيتكتب على الظرف، وابعتيله لينكه</p>
+  <label for="nm">اسم الضيف</label>
+  <input id="nm" placeholder="مثلًا: خالتو سعاد · أستاذ أحمد وعيلته">
+  <label>بنكلّمه بصيغة</label>
+  <div class="seg"><button type="button" data-g="m">راجل</button><button type="button" data-g="f">ست</button><button type="button" data-g="p" aria-pressed="true">عيلة / جمع</button></div>
+  <label for="n">عدد المعزومين</label>
+  <input id="n" type="number" inputmode="numeric" min="1" max="12" value="1">
+  <label for="msg">الرسالة</label>
+  <textarea id="msg"></textarea>
+  <div id="link"></div>
+  <div class="row">
+    <a class="btn gold" id="send" target="_blank" rel="noopener">ابعتي على واتساب</a>
+    <button type="button" id="copy">انسخي اللينك</button>
+    <a class="btn" id="look" target="_blank" rel="noopener">شوفي دعوته</a>
+  </div>
+  <p class="ok" id="ok"></p>
+  <h2>اللي اتبعتلهم</h2>
+  <div class="list" id="list"></div>
+</div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const ART = 'https://claude.ai/artifact/2pweppg4GQDeKqpiEuYw2t';
+const base = /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname) ? location.href.replace(/make\.html.*$/, '').replace(/[?#].*$/, '') : ART;
+const hex = t => [...new TextEncoder().encode(t)].map(b => b.toString(16).padStart(2, '0')).join('');
+let g = 'p', sent = []; try { sent = JSON.parse(localStorage.getItem('om-sent') || '[]'); } catch(e){}
+const tpl = (n, link) => 'أهلًا ' + (n || '') + ' 💌\nيسعدنا ويشرفنا حضوركم فرح أمنية ومحمود يوم الإتنين ٤ يناير ٢٠٢٧ في قاعة لوسيال، فندق لوسيال.\nافتحوا الدعوة من هنا ♡\n' + link;
+let edited = false;
+function link(){ const n = $('#nm').value.trim().slice(0, 60), k = Math.min(12, Math.max(1, +$('#n').value || 1)); return n ? base + '#' + g + k + 'x' + hex(n) : base; }
+function upd(){ const l = link(), n = $('#nm').value.trim(); if (!edited) $('#msg').value = tpl(n, l); $('#link').textContent = l;
+  $('#send').href = 'https://wa.me/?text=' + encodeURIComponent($('#msg').value); $('#look').href = l; }
+function remember(){ const n = $('#nm').value.trim(); if (!n) return; sent = sent.filter(x => x.n !== n); sent.unshift({n, d:new Date().toLocaleDateString('ar-EG')}); try { localStorage.setItem('om-sent', JSON.stringify(sent.slice(0, 400))); } catch(e){} list(); }
+function list(){ $('#list').innerHTML = sent.length ? sent.map(x => '<div><span></span><small></small></div>').join('') : '<small>لسه مبعتيش لحد</small>';
+  [...$('#list').children].forEach((d, i) => { if (!sent[i]) return; d.children[0].textContent = sent[i].n; d.children[1].textContent = sent[i].d; }); }
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { g = b.dataset.g; document.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b)); upd(); });
+$('#nm').oninput = () => { edited = false; upd(); }; $('#n').oninput = upd; $('#msg').oninput = () => { edited = true; upd(); };
+$('#send').addEventListener('click', remember);
+$('#copy').onclick = () => { navigator.clipboard.writeText(link()).then(() => { $('#ok').textContent = 'اتنسخ ✓'; remember(); }, () => { $('#ok').textContent = 'انسخيه من فوق'; }); };
+$('#look').addEventListener('click', () => { try { localStorage.setItem('om-preview', JSON.stringify({to:$('#nm').value.trim(), g, n:+$('#n').value || 1})); } catch(e){} });
+upd(); list();
+}
+</script>
+</body>
+</html>
